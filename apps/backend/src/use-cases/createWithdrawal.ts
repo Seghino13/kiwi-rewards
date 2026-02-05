@@ -1,33 +1,13 @@
+import type { CreateWithdrawalRequest } from "@kiwi/contracts";
 import { Icons } from "../domain/Movement";
 import { Status } from "../domain/WithdrawalMethod";
 import { db } from "../repositories/inMemoryDb";
 import { ApiError } from "../shared/errors";
 
-type CreateWithdrawalInput = {
-  methodId: string;
-  amount: number;
-};
-
 const nowIso = () => new Date().toISOString();
 
-export function createWithdrawal(input: CreateWithdrawalInput) {
+export function createWithdrawal(input: CreateWithdrawalRequest) {
   const { methodId, amount } = input;
-
-  if (!methodId || typeof methodId !== "string") {
-    throw new ApiError({
-      code: "validation_error",
-      message: "methodId is required",
-      status: 400,
-    });
-  }
-
-  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
-    throw new ApiError({
-      code: "validation_error",
-      message: "amount must be > 0",
-      status: 400,
-    });
-  }
 
   const methodExists = db.methods.some((m) => m.id === methodId);
   if (!methodExists) {

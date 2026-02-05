@@ -1,35 +1,18 @@
-export type MovementDto = {
-  id: string;
-  label: string;
-  amount: number;
-  icon: string;
-  createdAt: string;
-};
+export {
+  CreateWithdrawalRequestSchema,
+  CreateWithdrawalResponseSchema,
+  GetWithdrawalMethodsResponseSchema,
+  MovementSchema,
+  RewardsSummaryResponseSchema,
+  WithdrawalMethodSchema
+} from "@kiwi/contracts";
 
-export type CreateWithdrawalResponse = {
-  withdrawalId: string;
-  newBalance: number;
-  movement: MovementDto;
-};
+export type {
+  CreateWithdrawalRequest,
+  CreateWithdrawalResponse,
+  Movement as MovementDto,
+  RewardsSummaryResponse as RewardsSummaryDto,
+  WithdrawalMethod as WithdrawalMethodDto,
+  GetWithdrawalMethodsResponse as WithdrawalMethodsDto
+} from "@kiwi/contracts";
 
-export type RewardsSummaryDto = {
-  balance: number;
-  currency: string;
-  movements: MovementDto[];
-};
-
-export type CreateWithdrawalRequest = {
-  methodId: string;
-  amount: number;
-};
-
-export type WithdrawalMethodDto = {
-  id: string;
-  type: "bank_account";
-  bankName: string;
-  last4: string;
-};
-
-export type WithdrawalMethodsDto = {
-  methods: WithdrawalMethodDto[];
-};

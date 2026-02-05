@@ -1,4 +1,4 @@
-import type { ApiError } from "./types";
+import type { ApiError } from "@kiwi/contracts";
 
 export class HttpError extends Error {
   code: string;
@@ -21,7 +21,14 @@ async function parseJsonSafe(res: Response): Promise<unknown> {
   }
 }
 
-export async function httpJson<T>(input: RequestInfo, init?: RequestInit): Promise<T> {
+type LegacyApiError = {
+  error?: { code?: string; message?: string };
+};
+
+export async function httpJson<T>(
+  input: RequestInfo,
+  init?: RequestInit,
+): Promise<T> {
   const res = await fetch(input, {
     ...init,
     headers: {
@@ -33,9 +40,19 @@ export async function httpJson<T>(input: RequestInfo, init?: RequestInit): Promi
   const data = (await parseJsonSafe(res)) as unknown;
 
   if (!res.ok) {
+    // New shape: { code, message, status }
     const apiErr = data as ApiError | null;
-    const code = apiErr?.error?.code ?? "unexpected_error";
-    const message = apiErr?.error?.message ?? `HTTP ${res.status}`;
+
+    const legacy = data as LegacyApiError | null;
+
+    const code =
+      apiErr?.code ?? legacy?.error?.code ?? "unexpected_error";
+
+    const message =
+      apiErr?.message ??
+      legacy?.error?.message ??
+      `HTTP ${res.status}`;
+
     throw new HttpError({ code, message, status: res.status });
   }
 

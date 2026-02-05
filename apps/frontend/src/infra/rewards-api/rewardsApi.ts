@@ -5,13 +5,32 @@ import type {
   RewardsSummaryDto,
   WithdrawalMethodsDto,
 } from "./rewardsDtos";
+import {
+  CreateWithdrawalRequestSchema,
+  CreateWithdrawalResponseSchema,
+  GetWithdrawalMethodsResponseSchema,
+  RewardsSummaryResponseSchema,
+} from "./rewardsDtos";
 
 export const rewardsApi = {
-  getSummary: () => httpJson<RewardsSummaryDto>("/api/rewards/summary"),
-  getMethods: () => httpJson<WithdrawalMethodsDto>("/api/withdrawal-methods"),
-  createWithdrawal: (payload: CreateWithdrawalRequest) =>
-    httpJson<CreateWithdrawalResponse>("/api/withdrawals", {
+  getSummary: async (): Promise<RewardsSummaryDto> => {
+    const data = await httpJson<unknown>("/api/rewards/summary");
+    return RewardsSummaryResponseSchema.parse(data);
+  },
+
+  getMethods: async (): Promise<WithdrawalMethodsDto> => {
+    const data = await httpJson<unknown>("/api/withdrawal-methods");
+    return GetWithdrawalMethodsResponseSchema.parse(data);
+  },
+
+  createWithdrawal: async (
+    payload: CreateWithdrawalRequest,
+  ): Promise<CreateWithdrawalResponse> => {
+    const safePayload = CreateWithdrawalRequestSchema.parse(payload);
+    const data = await httpJson<unknown>("/api/withdrawals", {
       method: "POST",
-      body: JSON.stringify(payload),
-    }),
+      body: JSON.stringify(safePayload),
+    });
+    return CreateWithdrawalResponseSchema.parse(data);
+  },
 };

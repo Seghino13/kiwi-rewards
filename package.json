@@ -2,13 +2,23 @@
   "name": "kiwi-rewards",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
     "dev": "npm run dev -w @kiwi/frontend & npm run dev -w @kiwi/backend",
     "dev:frontend": "npm run dev -w @kiwi/frontend",
     "dev:backend": "npm run dev -w @kiwi/backend",
     "test": "npm run test -ws",
-    "lint": "npm run lint -ws"
+    "lint": "npm run lint -ws",
+    "build:backend": "npm --prefix apps/backend run build",
+    "build:frontend": "npm --prefix apps/frontend run build",
+    "test:backend": "npm --prefix apps/backend run test",
+    "test:frontend": "npm --prefix apps/frontend run test",
+    "lint:frontend": "npm --prefix apps/frontend run lint",
+    "preview:frontend": "npm --prefix apps/frontend run preview",
+    "dev:all": "npm run dev:backend & npm run dev:frontend",
+    "build:all": "npm run build:backend && npm run build:frontend",
+    "test:all": "npm run test:backend && npm run test:frontend"
   }
 }
