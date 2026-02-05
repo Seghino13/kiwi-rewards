@@ -57,12 +57,12 @@ Contains the **Zod schemas** that define the system language:
 ##  Installation
 
 ```bash
-npm install
+npm install```
 
 ---
 
 ##Run all
 
 ```bash
-npm dev:all
+npm dev:all```
 
