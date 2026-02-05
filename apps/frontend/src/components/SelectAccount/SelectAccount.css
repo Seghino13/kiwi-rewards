@@ -1,0 +1,49 @@
+.select-account {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-negative);
+  background: var(--color-bg);
+  cursor: pointer;
+  text-align: left;
+  gap: 8px;
+
+  .select-account__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .select-account__icon-symbol {
+      font-size: var(--font-size-lg);
+      color: #33caff;
+    }
+  }
+
+  .select-account__content {
+    flex: 1;
+    display: flex;
+
+    .select-account__title {
+      font-weight: var(--font-weight-light);
+      font-size: var(--font-size-md);
+      color: var(--color-slate-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .select-account__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .select-account__chevron-icon {
+    font-size: var(-font-size-lg);
+    line-height: 1;
+    color: #cbd5e1;
+  }
+}

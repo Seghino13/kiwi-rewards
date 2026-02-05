@@ -1,0 +1,14 @@
+{
+  "name": "kiwi-rewards",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kiwi/frontend & npm run dev -w @kiwi/backend",
+    "dev:frontend": "npm run dev -w @kiwi/frontend",
+    "dev:backend": "npm run dev -w @kiwi/backend",
+    "test": "npm run test -ws",
+    "lint": "npm run lint -ws"
+  }
+}

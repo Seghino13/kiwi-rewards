@@ -1,0 +1,15 @@
+.u-text-muted {
+  color: var(--color-text-secondary);
+}
+
+.u-text-positive {
+  color: var(--color-positive);
+}
+
+.u-text-negative {
+  color: var(--color-negative);
+}
+
+.u-hidden {
+  display: none !important;
+}

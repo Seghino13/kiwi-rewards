@@ -1,0 +1,67 @@
+.movements-list__month {
+  margin-top: 16px;
+}
+
+.movements-list__monthTitle {
+  margin: 24px 0 16px;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral)
+}
+
+.movements-list__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.movements-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.movements-list__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  flex: 0 0 auto;
+}
+
+.movements-list__meta {
+  flex: 1 1 auto;
+}
+
+.movements-list__label {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-md);
+}
+
+.movements-list__date {
+  color: var(--color-neutral);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-light);
+}
+
+.movements-list__amount {
+  font-weight: 800;
+}
+
+.movements-list__amount--income {
+  color: var(--color-positive);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-light);
+}
+
+.movements-list__amount--debit {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-light);
+}

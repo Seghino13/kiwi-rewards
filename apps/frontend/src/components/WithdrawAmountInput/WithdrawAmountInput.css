@@ -1,0 +1,23 @@
+.withdraw-amount-input {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.withdraw-amount-input__currency {
+  font-weight: var(--font-weight-semi-bold);
+  font-size: var(--font-size-xxl);
+  color: var(--color-text-primary);
+}
+
+.withdraw-amount-input__field {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semi-bold);
+  font-size: var(--font-size-xxl);
+  color: var(--color-text-primary);
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 0;
+}

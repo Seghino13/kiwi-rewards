@@ -1,0 +1,39 @@
+.rewards-overview-page__balanceRow {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid var(--color-negative);
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+
+  .rewards-overview-page__balanceLabel {
+    font-weight: (--font-weight-regular);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .rewards-overview-page__balanceValue {
+    margin-top: 4px;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .rewards-overview-page__withdraw {
+    width: fit-content;
+    padding: 2px 4px;
+    border-radius: 14px;
+    background: var(--color-text-secondary);
+    font-size: var(--font-size-xxs);
+    cursor: pointer;
+    color: var(--color-bg);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    
+    .material-symbols-outlined{
+       font-size: var(--font-size-sm);
+    }
+  }

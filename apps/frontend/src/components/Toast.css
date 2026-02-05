@@ -1,0 +1,13 @@
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #111827;
+  color: white;
+  border: 1px solid #374151;
+  z-index: 9999;
+  cursor: pointer;
+}
