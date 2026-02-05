@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "@kiwi/contracts": "file:../../packages/contracts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
